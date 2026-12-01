@@ -628,6 +628,9 @@
             slider.setProps();
           }
           else if (vertical) { //VERTICAL:
+            // Slide width is set in px at init, so refit it and remeasure height - see https://github.com/MetaSlider/metaslider/issues/2620
+            slider.newSlides.width(slider.computedW);
+            slider.h = slider.slides.first().height();
             slider.viewport.height(slider.h);
             slider.setProps(slider.h, "setTotal");
           } else {
