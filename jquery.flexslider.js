@@ -107,6 +107,8 @@
         if (slider.vars.keyboard && ($(slider.containerSelector).length === 1 || slider.vars.multipleKeyboard)) {
           $(document).bind('keyup', function(event) {
             var keycode = event.keyCode;
+            // Arrow keys in form fields move the text cursor, not the slideshow
+            if ($(event.target).is('input, textarea, select, [contenteditable], [contenteditable] *')) { return; }
             if (!slider.animating && (keycode === 39 || keycode === 37)) {
               var target = (slider.vars.rtl?
                                 ((keycode === 37) ? slider.getTarget('next') :
